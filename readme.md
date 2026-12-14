@@ -35,6 +35,7 @@ Most of these need the [server fork](https://github.com/TheTerrasque/audiobooksh
 ### Connecting
 
 - **Connect with a QR code.** In the server fork's web app, open **Account → Connect Mobile App**. Scan the QR code with the phone camera, or with **Scan QR Code** on the app's add-server screen, and the server address and your username are filled in; you only enter your password (or use SSO). The code never contains credentials. **Scan QR Code** also accepts a QR code that just holds a server address.
+- **Confirm server links.** Opening an `audiobookshelf://connect` link shows the target server and username and waits for confirmation before contacting it. Links to unencrypted `http://` servers carry an extra warning.
 
 ### Installing
 

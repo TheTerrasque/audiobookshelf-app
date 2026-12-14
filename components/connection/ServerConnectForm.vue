@@ -962,9 +962,20 @@ export default {
      * Reuses a saved connection for the same server and user, otherwise checks the server
      * and shows the login step with the username filled in.
      */
-    async applyQuickConnect(quickConnect) {
+    async applyQuickConnect(quickConnect, fromLink = false) {
       this.$store.commit('setPendingQuickConnect', null)
       if (!quickConnect?.address) return
+      if (fromLink) {
+        const target = quickConnect.username ? `${quickConnect.username} @ ${quickConnect.address}` : quickConnect.address
+        const details = [`${this.$strings.MessageQuickConnectConfirm}`, '', target, '']
+        if (quickConnect.address.toLowerCase().startsWith('http://')) details.push(`${this.$strings.MessageQuickConnectInsecureWarning}`, '')
+        details.push(this.$strings.MessageQuickConnectTrust)
+        const { value } = await Dialog.confirm({
+          title: this.$strings.HeaderQuickConnect,
+          message: details.join('\n')
+        })
+        if (!value) return
+      }
 
       const normalize = (address) => (address || '').replace(/\/+$/, '').toLowerCase()
       const existingConfig = this.serverConnectionConfigs.find((scc) => normalize(scc.address) === normalize(quickConnect.address) && (!quickConnect.username || scc.username === quickConnect.username))
@@ -1032,7 +1043,7 @@ export default {
     },
     init() {
       if (this.$store.state.pendingQuickConnect) {
-        this.applyQuickConnect(this.$store.state.pendingQuickConnect)
+        this.applyQuickConnect(this.$store.state.pendingQuickConnect, true)
         return
       }
 
@@ -1059,7 +1070,7 @@ export default {
   watch: {
     // A quick connect link opened while this form is already showing
     '$store.state.pendingQuickConnect'(newVal) {
-      if (newVal) this.applyQuickConnect(newVal)
+      if (newVal) this.applyQuickConnect(newVal, true)
     }
   },
   mounted() {
