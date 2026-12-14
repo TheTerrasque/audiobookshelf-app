@@ -581,7 +581,6 @@ export default {
       }
       try {
         const response = await CapacitorHttp.get(options)
-        console.log('[ServerConnectForm] GET request response', response)
         if (response.status == 200) {
           return response
         } else {
@@ -609,7 +608,6 @@ export default {
         connectTimeout
       }
       const response = await CapacitorHttp.post(options)
-      console.log('[ServerConnectForm] POST request response', response)
       if (response.status >= 400) {
         throw new Error(response.data)
       } else {
@@ -938,7 +936,6 @@ export default {
         }
         return false
       })
-      console.log('[ServerConnectForm] authRes=', authRes)
 
       this.processing = false
       return authRes
