@@ -17,6 +17,7 @@ Most of these need the [server fork](https://github.com/TheTerrasque/audiobooksh
 ### Epubs
 
 - **Reliable page turning and progress.** Swiping turns exactly one page and progress is saved as you read. In the official app, swiping on a phone could bounce between chapters, land between pages, jump to 100% after a few pages and not save your place. This fix works with any server.
+- **Safer ebook reading.** MOBI/AZW3 books are rendered in a script-disabled sandbox, so a crafted book cannot run code in the app or reach the native bridge.
 
 ### Library
 
