@@ -180,13 +180,18 @@ class AbsDownloader : Plugin() {
           callback: (String?) -> Unit
   ) {
     val isInternal = localFolder.id.startsWith("internal-")
+    val safeItemId = libraryItem.id
+    if (safeItemId.isEmpty() || safeItemId.length > 128 || safeItemId == "." || safeItemId == ".." || safeItemId.contains('/') || safeItemId.contains('\\') || safeItemId.any { it.code < 32 }) {
+      callback("Invalid library item ID")
+      return
+    }
 
-    val finalInternalFolderPath = "${mainActivity.filesDir}/downloads/${libraryItem.id}"
+    val finalInternalFolderPath = "${mainActivity.filesDir}/downloads/$safeItemId"
     val tempFolderPath =
             if (isInternal) {
-              "${mainActivity.filesDir}/download-staging/${libraryItem.id}"
+              "${mainActivity.filesDir}/download-staging/$safeItemId"
             } else {
-              "${mainActivity.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: mainActivity.filesDir}/download-staging/${libraryItem.id}"
+              "${mainActivity.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: mainActivity.filesDir}/download-staging/$safeItemId"
             }
 
 
@@ -241,7 +246,7 @@ class AbsDownloader : Plugin() {
           val coverFileSize = coverLibraryFile?.metadata?.size ?: 0
 
           val serverPath = "/api/items/${libraryItem.id}/cover"
-          val destinationFilename = "cover-${libraryItem.id}.jpg"
+          val destinationFilename = "cover-$safeItemId.jpg"
           val destinationFile = File("$tempFolderPath/$destinationFilename.part")
           val finalDestinationFile = File("$itemFolderPath/$destinationFilename")
 
@@ -261,7 +266,7 @@ class AbsDownloader : Plugin() {
 
       AbsLogger.info(tag, "Queueing podcast episode download")
       val itemFolderPath = if (isInternal) finalInternalFolderPath else "${localFolder.absolutePath}/$podcastTitle"
-      val downloadItemId = "${libraryItem.id}-${episode?.id}"
+      val downloadItemId = "$safeItemId-${episode?.id}"
       val downloadItem = DownloadItem(downloadItemId, libraryItem.id, episode?.id, libraryItem.userMediaProgress, DeviceManager.serverConnectionConfig?.id ?: "", DeviceManager.serverAddress, DeviceManager.serverUserId, libraryItem.mediaType, itemFolderPath, localFolder, podcastTitle, podcastTitle, libraryItem.media, mutableListOf())
 
       var serverPath = "/api/items/${libraryItem.id}/file/${audioFileIno}/download"

@@ -30,6 +30,7 @@ Most of these need the [server fork](https://github.com/TheTerrasque/audiobooksh
 - **Listen while a book downloads (Android).** A book with several audio files can be played as soon as the part you're in is downloaded. Downloads start at your current position; parts you've already passed come last. When you reach the end of what's on the phone, playback carries on into parts that finished downloading in the meantime. The item page shows how many parts are on the phone. To get this for a single-file book, have an admin split it into parts with the server fork's M4B encoder (**Split into parts**).
 - **Missing parts are streamed (Android).** When you're online and connected to the book's server, parts that aren't on the phone (not downloaded yet, or deleted) are streamed instead, so you can also go back to a part you deleted. On mobile data this follows the "Stream using cellular" setting (only **Always** streams). If streaming fails, for example because you went offline, playback carries on with the downloaded parts only.
 - **Free up space as you listen (Android).** **Delete heard parts** on the item page removes the downloaded parts that end before your position, and stops downloading heard parts that aren't on the phone yet. The rest of the book keeps its place, and the files on the server are not touched.
+- **Downloads validate server item IDs (Android).** An item ID containing path separators or control characters is rejected before it is used in app storage paths.
 
 ### Connecting
 
